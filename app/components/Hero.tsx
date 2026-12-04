@@ -3,9 +3,10 @@
 import React from "react";
 import Image from "next/image";
 import { MessageCircle, ShieldCheck, Scale, Award, GraduationCap, ChevronRight, CheckCircle2, HeartHandshake } from "lucide-react";
-import { SITE_CONFIG } from "../constants/links";
+import { SITE_CONFIG, getPracticeYears } from "../constants/links";
 
 export default function Hero() {
+  const practiceYears = getPracticeYears();
   return (
     <section
       id="inicio"
@@ -33,7 +34,7 @@ export default function Hero() {
 
             {/* Subtitle / Proposta de Valor */}
             <p className="text-base sm:text-lg text-[#5C5565] leading-relaxed max-w-2xl font-normal">
-              Especialista em <strong>causas de alta complexidade</strong> envolvendo <strong>Direito de Família</strong>, <strong>proteção criminal infantojuvenil (DEPCA)</strong> e <strong>Lei Maria da Penha</strong> (atuação dedicada a mulheres e homens). Mais de 9 anos de atuação estratégica com acolhimento real e técnica rigorosa.
+              Especialista em <strong>causas de alta complexidade</strong> envolvendo <strong>Direito de Família</strong>, <strong>proteção criminal infantojuvenil (DEPCA)</strong> e <strong>Lei Maria da Penha</strong> (atuação dedicada a mulheres e homens). Mais de <span suppressHydrationWarning>{practiceYears}</span> anos de atuação estratégica com acolhimento real e técnica rigorosa.
             </p>
 
             {/* Credential Pills */}
@@ -43,7 +44,7 @@ export default function Hero() {
                   <Scale className="w-4 h-4 text-[#C6934B]" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-[#26113B]">+9 Anos de Prática</p>
+                  <p className="text-xs font-bold text-[#26113B]">+<span suppressHydrationWarning>{practiceYears}</span> Anos de Prática</p>
                   <p className="text-[11px] text-[#847D8E]">Desde 2016 em causas complexas</p>
                 </div>
               </div>

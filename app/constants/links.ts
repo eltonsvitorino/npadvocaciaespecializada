@@ -1,3 +1,13 @@
+export function getPracticeYears(date: Date = new Date()): number {
+  const startYear = 2016;
+  const startMonth = 10; // Novembro (0-indexado: 0 = jan, 10 = nov)
+  let years = date.getFullYear() - startYear;
+  if (date.getMonth() < startMonth) {
+    years -= 1;
+  }
+  return Math.max(0, years);
+}
+
 export const SITE_CONFIG = {
   name: "Dra. Natacha Pequeno",
   title: "Advocacia Especializada | Família, DEPCA e Lei Maria da Penha",

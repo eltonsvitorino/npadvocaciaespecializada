@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
+import { getPracticeYears } from "./constants/links";
+
+const practiceYears = getPracticeYears();
 
 const playfair = Playfair_Display({
   variable: "--font-playfair",
@@ -17,7 +20,7 @@ const jakarta = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   title: "Dra. Natacha Pequeno | Advocacia Especializada - Família, DEPCA e Lei Maria da Penha",
   description:
-    "Defesa Integrada em Direito de Família, Proteção Criminal Infantil (DEPCA) e Lei Maria da Penha. Mais de 9 anos de prática jurídica humanizada, causas de alta complexidade, Professora Universitária e Conselheira CEDCA/AM.",
+    `Defesa Integrada em Direito de Família, Proteção Criminal Infantil (DEPCA) e Lei Maria da Penha. Mais de ${practiceYears} anos de prática jurídica humanizada, causas de alta complexidade, Professora Universitária e Conselheira CEDCA/AM.`,
   keywords: [
     "Dra Natacha Pequeno",
     "Advogada de Família Manaus",
@@ -35,7 +38,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Dra. Natacha Pequeno" }],
   openGraph: {
     title: "Dra. Natacha Pequeno | Advocacia Especializada",
-    description: "Defesa Integrada: Família, DEPCA e Lei Maria da Penha. Causas de alta complexidade e +9 anos de prática.",
+    description: `Defesa Integrada: Família, DEPCA e Lei Maria da Penha. Causas de alta complexidade e +${practiceYears} anos de prática.`,
     images: [
       {
         url: "/natacha5.webp",

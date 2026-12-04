@@ -3,9 +3,10 @@
 import React from "react";
 import Image from "next/image";
 import { Award, BookOpen, ShieldCheck, CheckCircle, Scale, GraduationCap, MapPin, MessageCircle } from "lucide-react";
-import { SITE_CONFIG } from "../constants/links";
+import { SITE_CONFIG, getPracticeYears } from "../constants/links";
 
 export default function About() {
+  const practiceYears = getPracticeYears();
   const credentials = [
     {
       title: "Conselheira Estadual no CEDCA/AM",
@@ -66,7 +67,7 @@ export default function About() {
             {/* Quick Stats Grid */}
             <div className="grid grid-cols-2 gap-4 max-w-[380px] lg:max-w-none mx-auto">
               <div className="p-4 rounded-2xl bg-white border border-[#48236B]/10 shadow-xs text-center">
-                <p className="font-serif text-3xl font-bold text-[#48236B]">+9</p>
+                <p className="font-serif text-3xl font-bold text-[#48236B]">+<span suppressHydrationWarning>{practiceYears}</span></p>
                 <p className="text-xs font-semibold text-[#5C5565] mt-1">Anos de Advocacia</p>
                 <p className="text-[10px] text-[#847D8E]">Desde 2016</p>
               </div>
@@ -92,7 +93,7 @@ export default function About() {
             </h2>
 
             <p className="text-base text-[#5C5565] leading-relaxed">
-              Com mais de <strong>9 anos de prática jurídica contínua</strong> desde 2016, a <strong>Dra. Natacha Pequeno</strong> construiu sua trajetória na intersecção entre o <strong>Direito de Família</strong>, a <strong>Proteção Criminal Infantojuvenil (DEPCA)</strong> e a <strong>Lei Maria da Penha</strong>.
+              Com mais de <strong><span suppressHydrationWarning>{practiceYears}</span> anos de prática jurídica contínua</strong> desde 2016, a <strong>Dra. Natacha Pequeno</strong> construiu sua trajetória na intersecção entre o <strong>Direito de Família</strong>, a <strong>Proteção Criminal Infantojuvenil (DEPCA)</strong> e a <strong>Lei Maria da Penha</strong>.
             </p>
 
             <p className="text-base text-[#5C5565] leading-relaxed">
