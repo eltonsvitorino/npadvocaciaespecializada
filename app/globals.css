@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+:root {
+  --font-serif: var(--font-playfair), Georgia, serif;
+  --font-sans: var(--font-jakarta), -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  
+  /* Primary Purple / Roxo Real */
+  --purple-900: #26113b;
+  --purple-800: #361752;
+  --purple-700: #48236b;
+  --purple-600: #5c2d8a;
+  --purple-500: #7b3ba8;
+  --purple-100: #f4ecf9;
+  --purple-50: #faf6fd;
+
+  /* Accent Gold / Ouro Refinado */
+  --gold-700: #8a6021;
+  --gold-600: #aa7a2d;
+  --gold-500: #c6934b;
+  --gold-400: #d8a85f;
+  --gold-300: #e7c282;
+  --gold-100: #fbf5e9;
+  --gold-50: #fdfaf3;
+
+  /* Neutral Light / White Clean */
+  --bg-main: #fdfcfb;
+  --bg-card: #ffffff;
+  --bg-subtle: #f8f6f3;
+  --text-primary: #1f1b24;
+  --text-secondary: #5c5565;
+  --text-muted: #847d8e;
+  --border-light: #ece7e0;
+}
+
+@theme {
+  --font-serif: var(--font-serif);
+  --font-sans: var(--font-sans);
+  
+  --color-purple-50: #faf6fd;
+  --color-purple-100: #f4ecf9;
+  --color-purple-200: #e4d1f2;
+  --color-purple-600: #5c2d8a;
+  --color-purple-700: #48236b;
+  --color-purple-800: #361752;
+  --color-purple-900: #26113b;
+
+  --color-gold-50: #fdfaf3;
+  --color-gold-100: #fbf5e9;
+  --color-gold-200: #f4e3c3;
+  --color-gold-400: #d8a85f;
+  --color-gold-500: #c6934b;
+  --color-gold-600: #aa7a2d;
+  --color-gold-700: #8a6021;
+
+  --color-brand-bg: #fdfcfb;
+  --color-brand-subtle: #f8f6f3;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  overflow-x: hidden;
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+/* Custom Luxury Gradients & Glass */
+.bg-gradient-purple-gold {
+  background: linear-gradient(135deg, #48236b 0%, #361752 50%, #26113b 100%);
+}
+
+.bg-gradient-gold-text {
+  background: linear-gradient(135deg, #c6934b 0%, #d8a85f 40%, #8a6021 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gradient-purple-text {
+  background: linear-gradient(135deg, #48236b 0%, #7b3ba8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.bg-gradient-gold-purple-text {
+  background: linear-gradient(135deg, #c6934b 0%, #7b3ba8 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.gold-glow {
+  box-shadow: 0 10px 30px -10px rgba(198, 147, 75, 0.35);
+}
+
+.purple-glow {
+  box-shadow: 0 10px 30px -10px rgba(72, 35, 107, 0.3);
+}
+
+.card-hover {
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.card-hover:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 35px -10px rgba(72, 35, 107, 0.08), 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* Smooth Pulse for WhatsApp */
+@keyframes pulse-ring {
+  0% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
+  }
+  70% {
+    transform: scale(1);
+    box-shadow: 0 0 0 14px rgba(37, 211, 102, 0);
+  }
+  100% {
+    transform: scale(0.95);
+    box-shadow: 0 0 0 0 rgba(37, 211, 102, 0);
+  }
+}
+
+.whatsapp-pulse {
+  animation: pulse-ring 2.5s infinite;
+}
